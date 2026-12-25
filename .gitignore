@@ -13,3 +13,6 @@ gen/
 .gradle/
 .idea/
 local.properties
+
+*.jar
+build_aab/
