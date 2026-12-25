@@ -1,4 +1,4 @@
-﻿Prayer Times Android Widget Ã¢â‚¬â€ Complete Specification
+Prayer Times Android Widget Ã¢â‚¬â€ Complete Specification
 ====================================================
 
 1. Android SDK & Build Requirements
@@ -149,7 +149,7 @@
 - [ ] Store Listing Graphics: Custom logo/icon (512x512) and feature graphic (1024x500) needed
 - [x] Target SDK (API 34/35) & Release Signing Keystore verified (targetSdk=34, v0.3.2, release.keystore)
 - [ ] Signed Android App Bundle (.aab) built and verified
-- [ ] Public Privacy Policy URL hosted online (https://)
+- [x] Public Privacy Policy URL hosted online (https://sameralsayg.github.io/offline-prayers-time-widget/)
 - [ ] Phone screenshots captured (2-4 clean screenshots of widget + Settings)
 - [ ] Google Play Console setup (ID check, Data Safety, IARC rating, 14-day closed test with 12+ testers)
 
