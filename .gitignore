@@ -1,0 +1,15 @@
+﻿*.keystore
+*.jks
+*.apk
+*.aab
+*.dex
+*.class
+*.ap_
+build/
+bin/
+obj/
+out/
+gen/
+.gradle/
+.idea/
+local.properties

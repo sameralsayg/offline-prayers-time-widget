@@ -1,0 +1,40 @@
+Privacy Policy for Offline Prayers Time Widget
+==============================================
+
+Effective Date: December 25, 2026
+App Name: Offline Prayers Time Widget
+Package ID: com.offlineprayer.widget
+
+1. Overview
+Offline Prayers Time Widget is built from the ground up as a 100% offline utility. We respect your privacy and do not collect, store, transmit, sell, or share any personal data, location history, or usage analytics.
+
+2. Zero Internet Access & Zero Data Collection
+- No Internet Permission: The application does not request or use the INTERNET permission. It is technically impossible for the app to connect to any external server, cloud database, or third-party API.
+- No Tracking or Analytics: The application contains zero advertising SDKs, zero analytics trackers, and zero crash-reporting services.
+- Local Storage Only: All preferences (coordinates, calculation method, Asr juristic method, language, visual theme, text size, minute offsets, and notification timing) are stored exclusively on your device using Android SharedPreferences.
+
+3. Location Data (On-Demand Only)
+- User-Initiated Only: Location is accessed only on demand each time you manually tap "Detect My Location (GPS)" inside Settings (for example, during initial setup or when traveling to a different city).
+- No Background Tracking: Location is never accessed automatically in the background and never leaves your device. You may also enter latitude and longitude manually without granting location permissions.
+
+4. All App Permissions Explained
+Every permission declared in AndroidManifest.xml serves a strict, offline-only function:
+- ACCESS_COARSE_LOCATION (Approximate Location): Used strictly on demand when you manually tap the GPS button in Settings to obtain your approximate coordinates (for example, when setting up the app or moving to a new location) for local astronomical prayer calculations.
+- ACCESS_FINE_LOCATION (Precise Location): Used strictly on demand alongside coarse location when you manually tap the GPS button in Settings to obtain precise local coordinates for accurate prayer times, without sending data off your device.
+- POST_NOTIFICATIONS (Display Notifications): Required on Android 13 and newer to display optional local prayer-time reminder alerts on your device.
+- SCHEDULE_EXACT_ALARM (Exact Alarms & Reminders): Required on Android 12 and newer to trigger prayer-time alerts at the exact scheduled minute and refresh the home-screen widget at midnight.
+- RECEIVE_BOOT_COMPLETED (Run at Startup): Used solely to automatically restore your scheduled prayer-time alarms and refresh the home-screen widget after your phone restarts.
+- VIBRATE (Control Vibration): Used solely to provide optional tactile vibration when a local prayer-time reminder notification triggers.
+5. Local System Information Read On-Device
+- System Date, Time & Timezone: Read locally from your device clock to compute daily prayer schedules, Hijri dates, and the countdown to the next prayer.
+- Home-Screen Widget State: Checked locally via Android's AppWidgetManager to update the active widget display and enforce a single widget instance.
+- Never Accessed: The app never accesses contacts, photos, files, camera, microphone, call logs, SMS, device advertising IDs, or accounts.
+
+6. Third-Party Services & Children's Privacy
+Because the app operates 100% offline with zero data collection, no information is shared with third parties, and the app is safe for users of all ages.
+
+7. Changes to This Policy
+If future updates modify how permissions or local settings operate, this Privacy Policy will be updated accordingly with a new effective date.
+
+8. Contact
+If you have any questions regarding this Privacy Policy, you may contact the developer at: [Insert Your Support Email Address]

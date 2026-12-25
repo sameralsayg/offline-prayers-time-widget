@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@android:color/transparent"
+    android:padding="8dp">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layoutDirection="ltr"
+        android:gravity="center_vertical"
+        android:paddingBottom="4dp">
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="12-25"
+            android:textColor="#FFFFFF"
+            android:textSize="26sp"
+            android:singleLine="true"
+            android:gravity="left"
+            android:textDirection="ltr"
+            android:shadowColor="#000000"
+            android:shadowDx="2"
+            android:shadowDy="2"
+            android:shadowRadius="5" />
+        <TextView
+            android:id="@+id/clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="12:00"
+            android:textColor="#FFD700"
+            android:textSize="36sp"
+            android:gravity="right"
+            android:textDirection="ltr"
+            android:shadowColor="#000000"
+            android:shadowDx="2"
+            android:shadowDy="2"
+            android:shadowRadius="5" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/rows_box"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layoutDirection="ltr">
+            <TextView android:id="@+id/l_fajr" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Fajr" android:textColor="#FFFFFF" android:textSize="30sp" android:gravity="left" android:textDirection="ltr" android:shadowColor="#000000" android:shadowDx="2" android:shadowDy="2" android:shadowRadius="5" />
+            <TextView android:id="@+id/t_fajr" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--:--" android:textColor="#FFFFFF" android:textSize="30sp" android:gravity="right" android:textDirection="ltr" android:shadowColor="#000000" android:shadowDx="2" android:shadowDy="2" android:shadowRadius="5" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layoutDirection="ltr">
+            <TextView android:id="@+id/l_sun" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Sunrise" android:textColor="#FFFFFF" android:textSize="30sp" android:gravity="left" android:textDirection="ltr" android:shadowColor="#000000" android:shadowDx="2" android:shadowDy="2" android:shadowRadius="5" />
+            <TextView android:id="@+id/t_sun" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--:--" android:textColor="#FFFFFF" android:textSize="30sp" android:gravity="right" android:textDirection="ltr" android:shadowColor="#000000" android:shadowDx="2" android:shadowDy="2" android:shadowRadius="5" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layoutDirection="ltr">
+            <TextView android:id="@+id/l_dhuhr" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Dhuhr" android:textColor="#FFFFFF" android:textSize="30sp" android:gravity="left" android:textDirection="ltr" android:shadowColor="#000000" android:shadowDx="2" android:shadowDy="2" android:shadowRadius="5" />
+            <TextView android:id="@+id/t_dhuhr" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--:--" android:textColor="#FFFFFF" android:textSize="30sp" android:gravity="right" android:textDirection="ltr" android:shadowColor="#000000" android:shadowDx="2" android:shadowDy="2" android:shadowRadius="5" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layoutDirection="ltr">
+            <TextView android:id="@+id/l_asr" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Asr" android:textColor="#FFFFFF" android:textSize="30sp" android:gravity="left" android:textDirection="ltr" android:shadowColor="#000000" android:shadowDx="2" android:shadowDy="2" android:shadowRadius="5" />
+            <TextView android:id="@+id/t_asr" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--:--" android:textColor="#FFFFFF" android:textSize="30sp" android:gravity="right" android:textDirection="ltr" android:shadowColor="#000000" android:shadowDx="2" android:shadowDy="2" android:shadowRadius="5" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layoutDirection="ltr">
+            <TextView android:id="@+id/l_maghrib" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Maghrib" android:textColor="#FFFFFF" android:textSize="30sp" android:gravity="left" android:textDirection="ltr" android:shadowColor="#000000" android:shadowDx="2" android:shadowDy="2" android:shadowRadius="5" />
+            <TextView android:id="@+id/t_maghrib" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--:--" android:textColor="#FFFFFF" android:textSize="30sp" android:gravity="right" android:textDirection="ltr" android:shadowColor="#000000" android:shadowDx="2" android:shadowDy="2" android:shadowRadius="5" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layoutDirection="ltr">
+            <TextView android:id="@+id/l_isha" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Isha" android:textColor="#FFFFFF" android:textSize="30sp" android:gravity="left" android:textDirection="ltr" android:shadowColor="#000000" android:shadowDx="2" android:shadowDy="2" android:shadowRadius="5" />
+            <TextView android:id="@+id/t_isha" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--:--" android:textColor="#FFFFFF" android:textSize="30sp" android:gravity="right" android:textDirection="ltr" android:shadowColor="#000000" android:shadowDx="2" android:shadowDy="2" android:shadowRadius="5" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
