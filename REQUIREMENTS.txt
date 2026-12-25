@@ -1,9 +1,9 @@
-Prayer Times Android Widget ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Complete Specification
+Prayer Times Android Widget ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Complete Specification
 ====================================================
 
 1. Android SDK & Build Requirements
-- Minimum SDK (minSdkVersion): API 24 (Android 7.0) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â supports TextClock, AppWidgetProvider, and AlarmManager.setExactAndAllowWhileIdle().
-- Target SDK (targetSdkVersion): API 34ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“35 (Android 14/15) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â required for modern Android compatibility and Google Play Store compliance.
+- Minimum SDK (minSdkVersion): API 24 (Android 7.0) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â supports TextClock, AppWidgetProvider, and AlarmManager.setExactAndAllowWhileIdle().
+- Target SDK (targetSdkVersion): API 34ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ35 (Android 14/15) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â required for modern Android compatibility and Google Play Store compliance.
 - Encoding & Compiler: UTF-8 source encoding (-encoding UTF-8), Java 8 bytecode (--release 8), compiled via aapt + javac + d8 + zipalign + apksigner (or Gradle/Android Studio for .aab release bundles).
 
 2. Required Manifest Permissions (AndroidManifest.xml)
@@ -25,16 +25,16 @@ Prayer Times Android Widget ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Complete Spec
 - No Location / Coordinate Text: Zero GPS coordinates (e.g. 55.73, 12.36) and zero city names are rendered on the widget.
 - Row 1 (Top Header Bar):
   * Left: Current date only in MM-dd format (e.g., 12-25) in crisp white (#FFFFFF, 26sp).
-  * Center: [SET] button ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â completely blank ("") by default; turns into [SET] in gold (#FFD54F, 20sp, bold) when tapped, and opens Settings when tapped.
+  * Center: [SET] button ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â completely blank ("") by default; turns into [SET] in gold (#FFD54F, 20sp, bold) when tapped, and opens Settings when tapped.
   * Right: Live digital 24-hour clock (HH:mm, e.g., 13:41) in gold (#FFD700, 36sp).
-- Rows 2ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“7 (The 6 Daily Prayer Times):
-  * Row 2: Fajr (left) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â HH:mm (right)
-  * Row 3: Sunrise (left) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â HH:mm (right)
-  * Row 4: Dhuhr (left) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â HH:mm (right)
-  * Row 5: Asr (left) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â HH:mm (right)
-  * Row 6: Maghrib (left) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â HH:mm (right)
-  * Row 7: Isha (left) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â HH:mm (right)
-- Active Next-Prayer Highlight: Only the single upcoming prayer time row changes to gold (#FFD54F) with a ÃƒÂ¢Ã¢â‚¬â€œÃ‚Â¶ prefix (e.g., ÃƒÂ¢Ã¢â‚¬â€œÃ‚Â¶ 15:41 for Maghrib); all other rows remain pure white (#FFFFFF) with a dark drop shadow (#000000) for legibility over any wallpaper.
+- Rows 2ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ7 (The 6 Daily Prayer Times):
+  * Row 2: Fajr (left) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â HH:mm (right)
+  * Row 3: Sunrise (left) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â HH:mm (right)
+  * Row 4: Dhuhr (left) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â HH:mm (right)
+  * Row 5: Asr (left) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â HH:mm (right)
+  * Row 6: Maghrib (left) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â HH:mm (right)
+  * Row 7: Isha (left) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â HH:mm (right)
+- Active Next-Prayer Highlight: Only the single upcoming prayer time row changes to gold (#FFD54F) with a ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“Ãƒâ€šÃ‚Â¶ prefix (e.g., ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“Ãƒâ€šÃ‚Â¶ 15:41 for Maghrib); all other rows remain pure white (#FFFFFF) with a dark drop shadow (#000000) for legibility over any wallpaper.
 - Single Instance: Only one widget instance is placed on the home screen.
 
 5. How to Access Settings (Native Android Reconfigurable Widget)
@@ -54,16 +54,16 @@ Prayer Times Android Widget ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Complete Spec
    * Detect My Location Once (GPS) Button: Fetches current latitude and longitude once on tap (automatically prompts to enable device Location Services if turned off).
    * Manual Latitude & Longitude Inputs: Allows entering exact coordinates manually anywhere in the world without using GPS.
 2. Prayer Calculation Method:
-   * Muslim World League (MWL ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â standard for Europe/Denmark)
+   * Muslim World League (MWL ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â standard for Europe/Denmark)
    * Islamic Society of North America (ISNA)
    * Umm al-Qura University, Makkah
    * Egyptian General Authority of Survey
    * University of Islamic Sciences, Karachi
 3. Asr Juristic Method:
-   * Standard (Shafi, Maliki, Hanbali ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â shadow length = 1x object height)
+   * Standard (Shafi, Maliki, Hanbali ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â shadow length = 1x object height)
    * Hanafi (shadow length = 2x object height)
 4. Widget Background Style:
-   * Transparent (0% ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Wallpaper Only)
+   * Transparent (0% ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Wallpaper Only)
    * Dark Glass (35% Tint)
    * Dark Tint (65% Tint)
    * Solid Dark (100%)
@@ -80,31 +80,31 @@ Prayer Times Android Widget ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Complete Spec
 - Google Play Distribution Target: Clean, self-contained package structure ready to be exported as a signed Android App Bundle (.aab) with adaptive icons and Play Store compliance.
 
 9. Version v0.20 Additions (100% Offline, Zero Extra Permissions)
-- Language Selector (English / ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â¹ÃƒËœÃ‚Â±ÃƒËœÃ‚Â¨Ãƒâ„¢Ã…Â ÃƒËœÃ‚Â©): Translates widget prayer names (ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾Ãƒâ„¢Ã‚ÂÃƒËœÃ‚Â¬ÃƒËœÃ‚Â±ÃƒËœÃ…â€™ ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â´ÃƒËœÃ‚Â±Ãƒâ„¢Ã‹â€ Ãƒâ„¢Ã¢â‚¬Å¡ÃƒËœÃ…â€™ ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â¸Ãƒâ„¢Ã¢â‚¬Â¡ÃƒËœÃ‚Â±ÃƒËœÃ…â€™ ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â¹ÃƒËœÃ‚ÂµÃƒËœÃ‚Â±ÃƒËœÃ…â€™ ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾Ãƒâ„¢Ã¢â‚¬Â¦ÃƒËœÃ‚ÂºÃƒËœÃ‚Â±ÃƒËœÃ‚Â¨ÃƒËœÃ…â€™ ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â¹ÃƒËœÃ‚Â´ÃƒËœÃ‚Â§ÃƒËœÃ‚Â¡), notifications, and Settings UI.
+- Language Selector (English / ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¹ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¨ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€¦Ã‚Â ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â©): Translates widget prayer names (ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€šÃ‚ÂÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã‹Å“Ãƒâ€¦Ã¢â‚¬â„¢ ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â´ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€¹Ã¢â‚¬Â ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã‹Å“Ãƒâ€¦Ã¢â‚¬â„¢ ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¡ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã‹Å“Ãƒâ€¦Ã¢â‚¬â„¢ ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¹ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚ÂµÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã‹Å“Ãƒâ€¦Ã¢â‚¬â„¢ ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚ÂºÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¨ÃƒÆ’Ã‹Å“Ãƒâ€¦Ã¢â‚¬â„¢ ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¹ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â´ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¡), notifications, and Settings UI.
 - Expanded Background Color + Transparency: Transparent (0%), Black 35%, Black 65%, Solid Black (100%), Deep Navy, Forest Green, and Light Glass (50% White).
 - Font Color Selector: White (Default), Gold, Black/Charcoal, Soft Cyan, and Emerald Green.
 - Text Size Selector: Small, Default (Medium), Large, and Extra Large.
 - Local Mosque Minute Offset (-5 to +5 min) & Optional Hijri Date Toggle next to MM-dd.
 - Single-Instance Lock: Only one widget instance is allowed on the home screen.
-- LTR Table Alignment Rule (v0.2.0): All prayer rows and labels enforce android:layoutDirection="ltr" and android:textDirection="ltr" so Arabic prayer names (ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾Ãƒâ„¢Ã‚ÂÃƒËœÃ‚Â¬ÃƒËœÃ‚Â±ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â¹ÃƒËœÃ‚Â´ÃƒËœÃ‚Â§ÃƒËœÃ‚Â¡) align cleanly on the far left while prayer times align cleanly on the far right.
+- LTR Table Alignment Rule (v0.2.0): All prayer rows and labels enforce android:layoutDirection="ltr" and android:textDirection="ltr" so Arabic prayer names (ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€šÃ‚ÂÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¹ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â´ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¡) align cleanly on the far left while prayer times align cleanly on the far right.
 
 10. Version v0.3.0 Additions (100% Offline, Zero Extra Permissions)
 - Multi-Language Support (10 Languages):
   0: English (Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha)
-  1: ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â¹ÃƒËœÃ‚Â±ÃƒËœÃ‚Â¨Ãƒâ„¢Ã…Â ÃƒËœÃ‚Â© - Arabic (ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾Ãƒâ„¢Ã‚ÂÃƒËœÃ‚Â¬ÃƒËœÃ‚Â±ÃƒËœÃ…â€™ ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â´ÃƒËœÃ‚Â±Ãƒâ„¢Ã‹â€ Ãƒâ„¢Ã¢â‚¬Å¡ÃƒËœÃ…â€™ ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â¸Ãƒâ„¢Ã¢â‚¬Â¡ÃƒËœÃ‚Â±ÃƒËœÃ…â€™ ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â¹ÃƒËœÃ‚ÂµÃƒËœÃ‚Â±ÃƒËœÃ…â€™ ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾Ãƒâ„¢Ã¢â‚¬Â¦ÃƒËœÃ‚ÂºÃƒËœÃ‚Â±ÃƒËœÃ‚Â¨ÃƒËœÃ…â€™ ÃƒËœÃ‚Â§Ãƒâ„¢Ã¢â‚¬Å¾ÃƒËœÃ‚Â¹ÃƒËœÃ‚Â´ÃƒËœÃ‚Â§ÃƒËœÃ‚Â¡)
-  2: ÃƒËœÃ‚Â§ÃƒËœÃ‚Â±ÃƒËœÃ‚Â¯Ãƒâ„¢Ã‹â€  - Urdu (Ãƒâ„¢Ã‚ÂÃƒËœÃ‚Â¬ÃƒËœÃ‚Â±ÃƒËœÃ…â€™ ÃƒËœÃ‚Â·Ãƒâ„¢Ã¢â‚¬Å¾Ãƒâ„¢Ã‹â€ ÃƒËœÃ‚Â¹ ÃƒËœÃ‚Â¢Ãƒâ„¢Ã‚ÂÃƒËœÃ‚ÂªÃƒËœÃ‚Â§ÃƒËœÃ‚Â¨ÃƒËœÃ…â€™ ÃƒËœÃ‚Â¸Ãƒâ€ºÃ‚ÂÃƒËœÃ‚Â±ÃƒËœÃ…â€™ ÃƒËœÃ‚Â¹ÃƒËœÃ‚ÂµÃƒËœÃ‚Â±ÃƒËœÃ…â€™ Ãƒâ„¢Ã¢â‚¬Â¦ÃƒËœÃ‚ÂºÃƒËœÃ‚Â±ÃƒËœÃ‚Â¨ÃƒËœÃ…â€™ ÃƒËœÃ‚Â¹ÃƒËœÃ‚Â´ÃƒËœÃ‚Â§ÃƒËœÃ‚Â¡)
-  3: TÃƒÆ’Ã‚Â¼rkÃƒÆ’Ã‚Â§e - Turkish (Ãƒâ€žÃ‚Â°msak, GÃƒÆ’Ã‚Â¼neÃƒâ€¦Ã…Â¸, ÃƒÆ’Ã¢â‚¬â€œÃƒâ€žÃ…Â¸le, Ãƒâ€žÃ‚Â°kindi, AkÃƒâ€¦Ã…Â¸am, YatsÃƒâ€žÃ‚Â±)
+  1: ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¹ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¨ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€¦Ã‚Â ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â© - Arabic (ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€šÃ‚ÂÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã‹Å“Ãƒâ€¦Ã¢â‚¬â„¢ ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â´ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€¹Ã¢â‚¬Â ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã‹Å“Ãƒâ€¦Ã¢â‚¬â„¢ ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¡ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã‹Å“Ãƒâ€¦Ã¢â‚¬â„¢ ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¹ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚ÂµÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã‹Å“Ãƒâ€¦Ã¢â‚¬â„¢ ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚ÂºÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¨ÃƒÆ’Ã‹Å“Ãƒâ€¦Ã¢â‚¬â„¢ ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¹ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â´ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¡)
+  2: ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¯ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€¹Ã¢â‚¬Â  - Urdu (ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€šÃ‚ÂÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã‹Å“Ãƒâ€¦Ã¢â‚¬â„¢ ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â·ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€¹Ã¢â‚¬Â ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¹ ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€šÃ‚ÂÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚ÂªÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¨ÃƒÆ’Ã‹Å“Ãƒâ€¦Ã¢â‚¬â„¢ ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã¢â‚¬ÂºÃƒâ€šÃ‚ÂÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã‹Å“Ãƒâ€¦Ã¢â‚¬â„¢ ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¹ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚ÂµÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã‹Å“Ãƒâ€¦Ã¢â‚¬â„¢ ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚ÂºÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¨ÃƒÆ’Ã‹Å“Ãƒâ€¦Ã¢â‚¬â„¢ ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¹ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â´ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¡)
+  3: TÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¼rkÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â§e - Turkish (ÃƒÆ’Ã¢â‚¬Å¾Ãƒâ€šÃ‚Â°msak, GÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¼neÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€¦Ã‚Â¸, ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ÃƒÆ’Ã¢â‚¬Å¾Ãƒâ€¦Ã‚Â¸le, ÃƒÆ’Ã¢â‚¬Å¾Ãƒâ€šÃ‚Â°kindi, AkÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€¦Ã‚Â¸am, YatsÃƒÆ’Ã¢â‚¬Å¾Ãƒâ€šÃ‚Â±)
   4: Bahasa Indonesia / Melayu (Subuh, Terbit, Dzuhur, Ashar, Maghrib, Isya)
-  5: ÃƒÂ Ã‚Â¦Ã‚Â¬ÃƒÂ Ã‚Â¦Ã‚Â¾ÃƒÂ Ã‚Â¦Ã¢â‚¬Å¡ÃƒÂ Ã‚Â¦Ã‚Â²ÃƒÂ Ã‚Â¦Ã‚Â¾ - Bengali (ÃƒÂ Ã‚Â¦Ã‚Â«ÃƒÂ Ã‚Â¦Ã…â€œÃƒÂ Ã‚Â¦Ã‚Â°, ÃƒÂ Ã‚Â¦Ã‚Â¸ÃƒÂ Ã‚Â§Ã¢â‚¬Å¡ÃƒÂ Ã‚Â¦Ã‚Â°ÃƒÂ Ã‚Â§Ã‚ÂÃƒÂ Ã‚Â¦Ã‚Â¯ÃƒÂ Ã‚Â§Ã¢â‚¬Â¹ÃƒÂ Ã‚Â¦Ã‚Â¦ÃƒÂ Ã‚Â¦Ã‚Â¯ÃƒÂ Ã‚Â¦Ã‚Â¼, ÃƒÂ Ã‚Â¦Ã‚Â¯ÃƒÂ Ã‚Â§Ã¢â‚¬Â¹ÃƒÂ Ã‚Â¦Ã‚Â¹ÃƒÂ Ã‚Â¦Ã‚Â°, ÃƒÂ Ã‚Â¦Ã¢â‚¬Â ÃƒÂ Ã‚Â¦Ã‚Â¸ÃƒÂ Ã‚Â¦Ã‚Â°, ÃƒÂ Ã‚Â¦Ã‚Â®ÃƒÂ Ã‚Â¦Ã‚Â¾ÃƒÂ Ã‚Â¦Ã¢â‚¬â€ÃƒÂ Ã‚Â¦Ã‚Â°ÃƒÂ Ã‚Â¦Ã‚Â¿ÃƒÂ Ã‚Â¦Ã‚Â¬, ÃƒÂ Ã‚Â¦Ã‚ÂÃƒÂ Ã‚Â¦Ã‚Â¶ÃƒÂ Ã‚Â¦Ã‚Â¾)
-  6: FranÃƒÆ’Ã‚Â§ais - French (Fajr, Lever, Dhuhr, Asr, Maghrib, Isha)
-  7: Ãƒâ„¢Ã‚ÂÃƒËœÃ‚Â§ÃƒËœÃ‚Â±ÃƒËœÃ‚Â³Ãƒâ€ºÃ…â€™ - Persian (ÃƒËœÃ‚ÂµÃƒËœÃ‚Â¨ÃƒËœÃ‚Â­ÃƒËœÃ…â€™ ÃƒËœÃ‚Â·Ãƒâ„¢Ã¢â‚¬Å¾Ãƒâ„¢Ã‹â€ ÃƒËœÃ‚Â¹ ÃƒËœÃ‚Â¢Ãƒâ„¢Ã‚ÂÃƒËœÃ‚ÂªÃƒËœÃ‚Â§ÃƒËœÃ‚Â¨ÃƒËœÃ…â€™ ÃƒËœÃ‚Â¸Ãƒâ„¢Ã¢â‚¬Â¡ÃƒËœÃ‚Â±ÃƒËœÃ…â€™ ÃƒËœÃ‚Â¹ÃƒËœÃ‚ÂµÃƒËœÃ‚Â±ÃƒËœÃ…â€™ Ãƒâ„¢Ã¢â‚¬Â¦ÃƒËœÃ‚ÂºÃƒËœÃ‚Â±ÃƒËœÃ‚Â¨ÃƒËœÃ…â€™ ÃƒËœÃ‚Â¹ÃƒËœÃ‚Â´ÃƒËœÃ‚Â§ÃƒËœÃ‚Â¡)
+  5: ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦Ãƒâ€šÃ‚Â¾ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦Ãƒâ€šÃ‚Â²ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦Ãƒâ€šÃ‚Â¾ - Bengali (ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦Ãƒâ€šÃ‚Â«ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦Ãƒâ€¦Ã¢â‚¬Å“ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦Ãƒâ€šÃ‚Â°, ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â§ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦Ãƒâ€šÃ‚Â°ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â§Ãƒâ€šÃ‚ÂÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦Ãƒâ€šÃ‚Â¯ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â§ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¹ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦Ãƒâ€šÃ‚Â¦ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦Ãƒâ€šÃ‚Â¯ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦Ãƒâ€šÃ‚Â¼, ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦Ãƒâ€šÃ‚Â¯ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â§ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¹ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦Ãƒâ€šÃ‚Â¹ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦Ãƒâ€šÃ‚Â°, ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦Ãƒâ€šÃ‚Â°, ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦Ãƒâ€šÃ‚Â®ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦Ãƒâ€šÃ‚Â¾ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬ÂÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦Ãƒâ€šÃ‚Â°ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦Ãƒâ€šÃ‚Â¿ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦Ãƒâ€šÃ‚Â¬, ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦Ãƒâ€šÃ‚ÂÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦Ãƒâ€šÃ‚Â¶ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¦Ãƒâ€šÃ‚Â¾)
+  6: FranÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â§ais - French (Fajr, Lever, Dhuhr, Asr, Maghrib, Isha)
+  7: ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€šÃ‚ÂÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â³ÃƒÆ’Ã¢â‚¬ÂºÃƒâ€¦Ã¢â‚¬â„¢ - Persian (ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚ÂµÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¨ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â­ÃƒÆ’Ã‹Å“Ãƒâ€¦Ã¢â‚¬â„¢ ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â·ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€¹Ã¢â‚¬Â ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¹ ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€šÃ‚ÂÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚ÂªÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¨ÃƒÆ’Ã‹Å“Ãƒâ€¦Ã¢â‚¬â„¢ ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¡ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã‹Å“Ãƒâ€¦Ã¢â‚¬â„¢ ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¹ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚ÂµÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã‹Å“Ãƒâ€¦Ã¢â‚¬â„¢ ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚ÂºÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¨ÃƒÆ’Ã‹Å“Ãƒâ€¦Ã¢â‚¬â„¢ ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¹ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â´ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¡)
   8: Soomaali - Somali (Subax, Qorrax soo bax, Duhur, Casar, Maqrib, Cishe)
   9: Dansk - Danish (Fajr, Solopgang, Dhuhr, Asr, Maghrib, Isha)
 - Translates all 6 widget prayer names, notification titles, and Settings labels/buttons while preserving LTR left-to-right table alignment.
 
 11. Brand Identity, Primary Privacy Design, Cross-Platform & Store Roadmap
 - Official App Name: Offline Prayers Time Widget (user-facing name for Google Play, Microsoft Store, and android:label), linked to internal Android package ID com.offlineprayer.widget (kept unchanged so existing installs and widgets never break).
-- Primary Design Guarantee (Privacy & Store Compliance): 100% offline architecture (zero INTERNET permission), local on-device-only GPS processing (never transmitted off the phone), and zero user data collection or sharing are core parts of the app's primary designÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Âdirectly backing the public Privacy Policy URL ('100% offline / no data collected'), Google Play Data Safety ('No data collected or shared'), and IARC Content Rating ('Everyone / PEGI 3').
+- Primary Design Guarantee (Privacy & Store Compliance): 100% offline architecture (zero INTERNET permission), local on-device-only GPS processing (never transmitted off the phone), and zero user data collection or sharing are core parts of the app's primary designÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Âdirectly backing the public Privacy Policy URL ('100% offline / no data collected'), Google Play Data Safety ('No data collected or shared'), and IARC Content Rating ('Everyone / PEGI 3').
 - Current Build Host & Target: Built on Windows for Android (API 24-35).
 - OS-Independent Core: Keep astronomical calculation (PrayerCalc), Hijri date math, 10-language strings, and settings schema strictly decoupled from Android UI APIs for future ports to iOS (iPhone), Windows, and Linux with identical offline/privacy guarantees.
 - Google Play Store Procedure: 1) Play Console account + ID verification; 2) Signed .aab (API 34/35); 3) Store listing (512x512 icon, 1024x500 feature graphic, screenshots, Privacy Policy URL, Data Safety & Content Rating); 4) Closed Testing (14 days, 12+ testers for new personal accounts) -> Production review.
@@ -160,3 +160,25 @@ Prayer Times Android Widget ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Complete Spec
 - [ ] Reusable Build Script & Signed Android App Bundle (.aab): Create build_aab.ps1, compile against android-34, package with bundletool-all.jar, sign with release.keystore, and verify
 - [ ] Phone Screenshots Captured: 2-4 clean screenshots of home-screen widget + Settings screen
 - [ ] Google Play Console Setup & Submission: Developer ID verification, App Content / Data Safety (no data collected), IARC content rating, upload signed .aab, and 14-day closed test with 12+ testers
+
+15. App Overview, Intended Function & Settings Summary
+=====================================================
+15.1 Intended Purpose
+- Offline Prayers Time Widget (com.offlineprayer.widget) is a lightweight, 100% offline Android home-screen widget that calculates and displays daily Islamic prayer times, the Hijri date, and a countdown to the next prayer without an internet connection.
+- Zero Network Access: Built without the INTERNET permission (no external servers, cloud APIs, ads, or analytics trackers).
+- Privacy-First Storage: All coordinates and settings stay strictly on-device in Android SharedPreferences.
+- Single-Instance Widget: Runs as a clean home-screen widget that refreshes automatically at midnight and after device reboots.
+
+15.2 Core Functionality
+- Local Astronomical Engine (PrayerCalc.java): Computes daily prayer times on-device using system date, time, timezone, and stored coordinates.
+- Hijri Date & Live Countdown: Displays the Hijri calendar date alongside a live countdown to the next upcoming prayer.
+- Exact Local Alerts: Triggers prayer-time reminder notifications (SCHEDULE_EXACT_ALARM, POST_NOTIFICATIONS) with optional vibration (VIBRATE).
+- Reboot Recovery: Automatically restores scheduled alarms and refreshes the home-screen widget on startup (RECEIVE_BOOT_COMPLETED).
+
+15.3 Settings & User Customization (SettingsActivity.java)
+- Location Input: On-demand "Detect My Location (GPS)" button (ACCESS_COARSE_LOCATION / ACCESS_FINE_LOCATION, never tracked in background) or manual Latitude/Longitude entry with zero location permissions.
+- Calculation Method: Select regional astronomical calculation standards (e.g., MWL, ISNA, Umm al-Qura, Egyptian, Karachi).
+- Asr Juristic Method: Switch between Standard (Shafi'i, Maliki, Hanbali) and Hanafi Asr shadow calculations.
+- Minute Offsets: Adjust individual prayer times forward or backward by custom minute offsets.
+- Display & Localization: Customize Language, Visual Theme, and Text Size.
+- Notification Timing: Configure reminder alert timing and vibration preferences.
