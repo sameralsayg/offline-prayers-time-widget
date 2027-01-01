@@ -207,3 +207,7 @@ Prayer Times Android Widget ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ã
 17. 24/7 Next-Prayer Highlight & Remaining Countdown (v0.3.2 Addition)
 - Continuous Highlight: Always highlights the next upcoming prayer in the active highlight color (nextCol), including after Isha by wrapping to tomorrow's Fajr (index 0) with tomorrow's calculated Fajr time.
 - Remaining Countdown: Displays remaining time until the next prayer in (Xh Ym) or (Ym) format without play or minus signs, styled in a distinct cyan accent color (#00E5FF) via SpannableString alongside the highlighted next prayer time (e.g., "(11h 14m) 06:20"), updated every minute.
+
+- [ ] Post-Launch Growth 1 — Localize Google Play Store Listing (All 10 Languages): Add translated titles, short descriptions, and full descriptions (Arabic, Danish, Turkish, Urdu, French, German, Spanish, Indonesian, Malay, English) in Play Console so users searching in their native language discover the app
+- [ ] Post-Launch Growth 2 — Community Sharing & Early Reviews: Ask the 12+ closed testers for honest 5-star Play Store reviews and share the Play Store link ("100% Offline • No Ads • No Tracking") in Danish/Copenhagen Muslim community groups, Reddit (r/islam, r/MuslimLounge, r/androidapps, r/fossdroid), and a 15-second demo video
+- [ ] Post-Launch Growth 3 — Seasonal Pre-Ramadan & Eid Updates: Publish a small refresh/feature update right before Ramadan to capture peak seasonal prayer-widget searches
