@@ -157,9 +157,9 @@ Prayer Times Android Widget ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ã
       * JDK 17: C:\Program Files\Microsoft\jdk-17.0.21.103-hotspot\bin\ (java.exe, javac.exe, jarsigner.exe)
       * Release Keystore: C:\OfflinePrayersTimeWidget\release.keystore (kept local, excluded from Git)
 - [x] Code Development Finalized (Remaining Java/XML/UI refinements before release build)
-- [x] Reusable Build Script & Signed Android App Bundle (.aab): Create build_aab.ps1, compile against android-34, package with bundletool-all.jar, sign with release.keystore, and verify
-- [x] Phone Screenshots Captured: 2-4 clean screenshots of home-screen widget + Settings screen
-- [ ] Google Play Console Setup & Submission: Developer ID verification, App Content / Data Safety (no data collected), IARC content rating, upload signed .aab, and 14-day closed test with 12+ testers
+- [x] Reusable Build Script & Signed Android App Bundle (.aab): Create build_aab.ps1, compile against android-34, package with bundletool-all.jar, sign with release.keystore (alias: release), targetSdkVersion="35", and validate:0 verified via bundletool-all.jar
+- [x] Phone Screenshots Captured: store_assets/screenshot_1_widget.png & store_assets/screenshot_2_settings.png captured via adb pull
+- [ ] Google Play Console Setup & Submission (Paused here): Pay one-time $25 USD fee via Nordea Visa/Dankort (enable Online & World payments in Nordea Mobile), Developer ID verification, App Content / Data Safety (no data collected), IARC content rating, upload OfflinePrayersTimeWidget.aab, and 14-day closed test with 12+ testers
 
 15. App Overview, Intended Function & Settings Summary
 =====================================================
