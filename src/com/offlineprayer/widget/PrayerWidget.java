@@ -1,3 +1,10 @@
+/*
+ * CRITICAL BUILD & DEPLOYMENT RULE (NEVER FORGET):
+ * 1. After 'adb install -r', Android moves the APK to a new randomized /data/app/~~hash== folder.
+ *    Motorola Launcher caches the old APK path and throws 'Resources.NotFoundException / Can't load widget'
+ *    until you run: adb shell am force-stop com.motorola.launcher3
+ * 2. In widget_prayer.xml, NEVER use textDirection="rtl", maxLines, or ellipsize on RemoteViews TextViews.
+ */
 package com.offlineprayer.widget;
 
 import android.app.AlarmManager;
@@ -24,6 +31,29 @@ public class PrayerWidget extends AppWidgetProvider {
     public static final String ACTION_TOGGLE_SET = "com.offlineprayer.widget.ACTION_TOGGLE_SET";
     public static final String ACTION_PRAYER_ALARM = "com.offlineprayer.widget.ACTION_PRAYER_ALARM";
     private static final String CHANNEL_ID = "prayer_times_alerts";
+    private static final String[] AYAT = new String[] {
+        "\ufd3f\u064a\u064e\u0627 \u0623\u064e\u064a\u0651\u064f\u0647\u064e\u0627 \u0627\u0644\u0651\u064e\u0630\u0650\u064a\u0646\u064e \u0622\u0645\u064e\u0646\u064f\u0648\u0627 \u0625\u0650\u0630\u064e\u0627 \u0646\u064f\u0648\u062f\u0650\u064a\u064e \u0644\u0650\u0644\u0635\u0651\u064e\u0644\u064e\u0627\u0629\u0650 \u0645\u0650\u0646 \u064a\u064e\u0648\u0652\u0645\u0650 \u0627\u0644\u0652\u062c\u064f\u0645\u064f\u0639\u064e\u0629\u0650 \u0641\u064e\u0627\u0633\u0652\u0639\u064e\u0648\u0652\u0627 \u0625\u0650\u0644\u064e\u0649\u0670 \u0630\u0650\u0643\u0652\u0631\u0650 \u0627\u0644\u0644\u0651\u064e\u0647\u0650 \u0648\u064e\u0630\u064e\u0631\u064f\u0648\u0627 \u0627\u0644\u0652\u0628\u064e\u064a\u0652\u0639\u064e \u06da \u0630\u064e\u0670\u0644\u0650\u0643\u064f\u0645\u0652 \u062e\u064e\u064a\u0652\u0631\u064c \u0644\u0651\u064e\u0643\u064f\u0645\u0652 \u0625\u0650\u0646 \u0643\u064f\u0646\u062a\u064f\u0645\u0652 \u062a\u064e\u0639\u0652\u0644\u064e\u0645\u064f\u0648\u0646\u064e\ufd3e [\u0627\u0644\u062c\u0645\u0639\u0629: 9]",
+        "\ufd3f\u0648\u064e\u0623\u064e\u0642\u0650\u064a\u0645\u064f\u0648\u0627 \u0627\u0644\u0635\u0651\u064e\u0644\u064e\u0627\u0629\u064e \u0648\u064e\u0622\u062a\u064f\u0648\u0627 \u0627\u0644\u0632\u0651\u064e\u0643\u064e\u0627\u0629\u064e \u0648\u064e\u0627\u0631\u0652\u0643\u064e\u0639\u064f\u0648\u0627 \u0645\u064e\u0639\u064e \u0627\u0644\u0631\u0651\u064e\u0627\u0643\u0650\u0639\u0650\u064a\u0646\u064e\ufd3e [\u0627\u0644\u0628\u0642\u0631\u0629: 43]",
+        "\ufd3f\u062d\u064e\u0627\u0641\u0650\u0638\u064f\u0648\u0627 \u0639\u064e\u0644\u064e\u0649 \u0627\u0644\u0635\u0651\u064e\u0644\u064e\u0648\u064e\u0627\u062a\u0650 \u0648\u064e\u0627\u0644\u0635\u0651\u064e\u0644\u064e\u0627\u0629\u0650 \u0627\u0644\u0652\u0648\u064f\u0633\u0652\u0637\u064e\u0649\u0670 \u0648\u064e\u0642\u064f\u0648\u0645\u064f\u0648\u0627 \u0644\u0650\u0644\u0651\u064e\u0647\u0650 \u0642\u064e\u0627\u0646\u0650\u062a\u0650\u064a\u0646\u064e\ufd3e [\u0627\u0644\u0628\u0642\u0631\u0629: 238]",
+        "\ufd3f\u0648\u064e\u0623\u064e\u0642\u0650\u0645\u0650 \u0627\u0644\u0635\u0651\u064e\u0644\u064e\u0627\u0629\u064e \u0625\u0650\u0646\u0651\u064e \u0627\u0644\u0635\u0651\u064e\u0644\u064e\u0627\u0629\u064e \u062a\u064e\u0646\u0652\u0647\u064e\u0649\u0670 \u0639\u064e\u0646\u0650 \u0627\u0644\u0652\u0641\u064e\u062d\u0652\u0634\u064e\u0627\u0621\u0650 \u0648\u064e\u0627\u0644\u0652\u0645\u064f\u0646\u0643\u064e\u0631\u0650\ufd3e [\u0627\u0644\u0639\u0646\u0643\u0628\u0648\u062a: 45]",
+        "\ufd3f\u064a\u064e\u0627 \u0623\u064e\u064a\u0651\u064f\u0647\u064e\u0627 \u0627\u0644\u0651\u064e\u0630\u0650\u064a\u0646\u064e \u0622\u0645\u064e\u0646\u064f\u0648\u0627 \u0627\u0633\u0652\u062a\u064e\u0639\u0650\u064a\u0646\u064f\u0648\u0627 \u0628\u0650\u0627\u0644\u0635\u0651\u064e\u0628\u0652\u0631\u0650 \u0648\u064e\u0627\u0644\u0635\u0651\u064e\u0644\u064e\u0627\u0629\u0650 \u0625\u0650\u0646\u0651\u064e \u0627\u0644\u0644\u0651\u064e\u0647\u064e \u0645\u064e\u0639\u064e \u0627\u0644\u0635\u0651\u064e\u0627\u0628\u0650\u0631\u0650\u064a\u0646\u064e\ufd3e [\u0627\u0644\u0628\u0642\u0631\u0629: 153]",
+        "\ufd3f\u0648\u064e\u0623\u0652\u0645\u064f\u0631\u0652 \u0623\u064e\u0647\u0652\u0644\u064e\u0643\u064e \u0628\u0650\u0627\u0644\u0635\u0651\u064e\u0644\u064e\u0627\u0629\u0650 \u0648\u064e\u0627\u0635\u0652\u0637\u064e\u0628\u0650\u0631\u0652 \u0639\u064e\u0644\u064e\u064a\u0652\u0647\u064e\u0627\ufd3e [\u0637\u0647: 132]",
+        "\ufd3f\u0642\u064e\u062f\u0652 \u0623\u064e\u0641\u0652\u0644\u064e\u062d\u064e \u0627\u0644\u0652\u0645\u064f\u0624\u0652\u0645\u0650\u0646\u064f\u0648\u0646\u064e * \u0627\u0644\u0651\u064e\u0630\u0650\u064a\u0646\u064e \u0647\u064f\u0645\u0652 \u0641\u0650\u064a \u0635\u064e\u0644\u064e\u0627\u062a\u0650\u0647\u0650\u0645\u0652 \u062e\u064e\u0627\u0634\u0650\u0639\u064f\u0648\u0646\u064e\ufd3e [\u0627\u0644\u0645\u0624\u0645\u0646\u0648\u0646: 1-2]",
+        "\ufd3f\u0648\u064e\u0627\u0633\u0652\u062a\u064e\u0639\u0650\u064a\u0646\u064f\u0648\u0627 \u0628\u0650\u0627\u0644\u0635\u0651\u064e\u0628\u0652\u0631\u0650 \u0648\u064e\u0627\u0644\u0635\u0651\u064e\u0644\u064e\u0627\u0629\u0650 \u06da \u0648\u064e\u0625\u0650\u0646\u0651\u064e\u0647\u064e\u0627 \u0644\u064e\u0643\u064e\u0628\u0650\u064a\u0631\u064e\u0629\u064c \u0625\u0650\u0644\u0651\u064e\u0627 \u0639\u064e\u0644\u064e\u0649 \u0627\u0644\u0652\u062e\u064e\u0627\u0634\u0650\u0639\u0650\u064a\u0646\u064e\ufd3e [\u0627\u0644\u0628\u0642\u0631\u0629: 45]",
+        "\ufd3f\u0625\u0650\u0646\u0651\u064e \u0627\u0644\u0635\u0651\u064e\u0644\u064e\u0627\u0629\u064e \u0643\u064e\u0627\u0646\u064e\u062a\u0652 \u0639\u064e\u0644\u064e\u0649 \u0627\u0644\u0652\u0645\u064f\u0624\u0652\u0645\u0650\u0646\u0650\u064a\u0646\u064e \u0643\u0650\u062a\u064e\u0627\u0628\u064b\u0627 \u0645\u0651\u064e\u0648\u0652\u0642\u064f\u0648\u062a\u064b\u0627\ufd3e [\u0627\u0644\u0646\u0633\u0627\u0621: 103]",
+        "\ufd3f\u0623\u064e\u0642\u0650\u0645\u0650 \u0627\u0644\u0635\u0651\u064e\u0644\u064e\u0627\u0629\u064e \u0644\u0650\u062f\u064f\u0644\u064f\u0648\u0643\u0650 \u0627\u0644\u0634\u0651\u064e\u0645\u0652\u0633\u0650 \u0625\u0650\u0644\u064e\u0649\u0670 \u063a\u064e\u0633\u064e\u0642\u0650 \u0627\u0644\u0644\u0651\u064e\u064a\u0652\u0644\u0650 \u0648\u064e\u0642\u064f\u0631\u0652\u0622\u0646\u064e \u0627\u0644\u0652\u0641\u064e\u062c\u0652\u0631\u0650 \u06d6 \u0625\u0650\u0646\u0651\u064e \u0642\u064f\u0631\u0652\u0622\u0646\u064e \u0627\u0644\u0652\u0641\u064e\u062c\u0652\u0631\u0650 \u0643\u064e\u0627\u0646\u064e \u0645\u064e\u0634\u0652\u0647\u064f\u0648\u062f\u064b\u0627\ufd3e [\u0627\u0644\u0625\u0633\u0631\u0627\u0621: 78]",
+        "\ufd3f\u0641\u064e\u0627\u0635\u0652\u0628\u0650\u0631\u0652 \u0639\u064e\u0644\u064e\u0649\u0670 \u0645\u064e\u0627 \u064a\u064e\u0642\u064f\u0648\u0644\u064f\u0648\u0646\u064e \u0648\u064e\u0633\u064e\u0628\u0651\u0650\u062d\u0652 \u0628\u0650\u062d\u064e\u0645\u0652\u062f\u0650 \u0631\u064e\u0628\u0651\u0650\u0643\u064e \u0642\u064e\u0628\u0652\u0644\u064e \u0637\u064f\u0644\u064f\u0648\u0639\u0650 \u0627\u0644\u0634\u0651\u064e\u0645\u0652\u0633\u0650 \u0648\u064e\u0642\u064e\u0628\u0652\u0644\u064e \u063a\u064f\u0631\u064f\u0648\u0628\u0650\u0647\u064e\u0627 \u06d6 \u0648\u064e\u0645\u0650\u0646\u0652 \u0622\u0646\u064e\u0627\u0621\u0650 \u0627\u0644\u0644\u0651\u064e\u064a\u0652\u0644\u0650 \u0641\u064e\u0633\u064e\u0628\u0651\u0650\u062d\u0652 \u0648\u064e\u0623\u064e\u0637\u0652\u0631\u064e\u0627\u0641\u064e \u0627\u0644\u0646\u0651\u064e\u0647\u064e\u0627\u0631\u0650 \u0644\u064e\u0639\u064e\u0644\u0651\u064e\u0643\u064e \u062a\u064e\u0631\u0652\u0636\u064e\u0649\u0670\ufd3e [\u0637\u0647: 130]"
+    };
+
+    private static String getDailyAyah(Calendar now) {
+        if (now.get(Calendar.DAY_OF_WEEK) == Calendar.FRIDAY) return AYAT[0];
+        long localMs = now.getTimeInMillis() + now.getTimeZone().getOffset(now.getTimeInMillis());
+        long epochDay = localMs / 86400000L;
+        long fridays = (epochDay + 3L) / 7L;
+        long nonFridays = epochDay - fridays;
+        int idx = 1 + (int) (((nonFridays % 10L) + 10L) % 10L);
+        return AYAT[idx];
+    }
     private static final String[] NAMES = new String[] { "Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha" }; private static final String[][] LANG_NAMES = new String[][] { { "Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha" }, { "الفجر", "الشروق", "الظهر", "العصر", "المغرب", "العشاء" }, { "فجر", "طلوع آفتاب", "ظہر", "عصر", "مغرب", "عشاء" }, { "İmsak", "Güneş", "Öğle", "İkindi", "Akşam", "Yatsı" }, { "Subuh", "Terbit", "Dzuhur", "Ashar", "Maghrib", "Isya" }, { "ফজর", "সূর্যোদয়", "যোহর", "আসর", "মাগরিব", "এশা" }, { "Fajr", "Lever", "Dhuhr", "Asr", "Maghrib", "Isha" }, { "صبح", "طلوع آفتاب", "ظهر", "عصر", "مغرب", "عشاء" }, { "Subax", "Qorrax soo bax", "Duhur", "Casar", "Maqrib", "Cishe" }, { "Fajr", "Solopgang", "Dhuhr", "Asr", "Maghrib", "Isha" } };
 
     @Override
@@ -47,10 +77,22 @@ public class PrayerWidget extends AppWidgetProvider {
 
         int nowMins = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE);
         int nextIdx = -1;
+        int remMins = 0;
         for (int i = 0; i < 6; i++) {
             int m = parseMinutes(times[i]);
-            if (m > nowMins) { nextIdx = i; break; }
+            if (m > nowMins) { nextIdx = i; remMins = m - nowMins; break; }
         }
+        String[] displayTimes = times.clone();
+        if (nextIdx == -1) {
+            Calendar tmr = (Calendar) now.clone();
+            tmr.add(Calendar.DAY_OF_YEAR, 1);
+            String[] tmrTimes = PrayerCalc.getTimes(context, tmr);
+            nextIdx = 0;
+            displayTimes[0] = tmrTimes[0];
+            int fMins = parseMinutes(tmrTimes[0]);
+            remMins = (fMins >= 0) ? ((1440 - nowMins) + fMins) : 0;
+        }
+        String remTag = (remMins / 60 > 0) ? ("(" + (remMins / 60) + "h " + (remMins % 60) + "m) ") : ("(" + (remMins % 60) + "m) ");
 
         SharedPreferences sp = context.getSharedPreferences(PrayerCalc.PREFS, Context.MODE_PRIVATE);
         int bgMode = sp.getInt("bg_mode", 0);
@@ -80,11 +122,11 @@ public class PrayerWidget extends AppWidgetProvider {
             
             for (int i = 0; i < 6; i++) {
                 boolean isNext = (i == nextIdx);
-                views.setTextViewText(labelIds[i], LANG_NAMES[Math.max(0, Math.min(9, sp.getInt("lang", 0)))][i]); views.setTextColor(labelIds[i], isNext ? nextCol : baseCol); views.setTextViewTextSize(labelIds[i], android.util.TypedValue.COMPLEX_UNIT_SP, rSp); views.setTextViewText(viewIds[i], (isNext ? "▶ " : "") + times[i]); views.setTextViewTextSize(viewIds[i], android.util.TypedValue.COMPLEX_UNIT_SP, rSp);
+                views.setTextViewText(labelIds[i], LANG_NAMES[Math.max(0, Math.min(9, sp.getInt("lang", 0)))][i]); views.setTextColor(labelIds[i], isNext ? nextCol : baseCol); views.setTextViewTextSize(labelIds[i], android.util.TypedValue.COMPLEX_UNIT_SP, rSp); if (isNext) { android.text.SpannableString ss = new android.text.SpannableString(remTag + displayTimes[i]); ss.setSpan(new android.text.style.ForegroundColorSpan(0xFF00E5FF), 0, remTag.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE); views.setTextViewText(viewIds[i], ss); } else { views.setTextViewText(viewIds[i], displayTimes[i]); } views.setTextViewTextSize(viewIds[i], android.util.TypedValue.COMPLEX_UNIT_SP, rSp);
                 views.setTextColor(viewIds[i], isNext ? nextCol : baseCol);
                 
             }
-            mgr.updateAppWidget(id, views);
+            float aSp = (sz == 0) ? 16f : (sz == 2) ? 20f : (sz == 3) ? 22f : 18f; views.setTextViewText(R.id.ayah_text, getDailyAyah(now)); views.setTextColor(R.id.ayah_text, baseCol); views.setTextViewTextSize(R.id.ayah_text, android.util.TypedValue.COMPLEX_UNIT_SP, aSp); mgr.updateAppWidget(id, views);
         }
         scheduleNextMinuteAndAlarm(context, now, times);
     }
@@ -162,7 +204,6 @@ public class PrayerWidget extends AppWidgetProvider {
             catch (Exception ignored) { am.set(AlarmManager.RTC_WAKEUP, target.getTimeInMillis(), pi); }
         }
     }
-
     private int parseMinutes(String hhmm) {
         try { String[] parts = hhmm.split(":"); return Integer.parseInt(parts[0].trim()) * 60 + Integer.parseInt(parts[1].trim()); }
         catch (Exception e) { return -1; }

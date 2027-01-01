@@ -1,4 +1,5 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CRITICAL: After 'adb install -r', run 'adb shell am force-stop com.motorola.launcher3' or Launcher3 caches the old APK path ('Can't load widget'). Never use textDirection/maxLines/ellipsize here. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
@@ -72,4 +73,6 @@
             <TextView android:id="@+id/t_isha" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--:--" android:textColor="#FFFFFF" android:textSize="30sp" android:gravity="right" android:textDirection="ltr" android:shadowColor="#000000" android:shadowDx="2" android:shadowDy="2" android:shadowRadius="5" />
         </LinearLayout>
     </LinearLayout>
+    <TextView android:id="@+id/ayah_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="8dp" android:text="" android:textColor="#FFFFFF" android:textSize="18sp" android:gravity="center" android:shadowColor="#000000" android:shadowDx="2" android:shadowDy="2" android:shadowRadius="5" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text=" " android:textSize="16sp" />
 </LinearLayout>

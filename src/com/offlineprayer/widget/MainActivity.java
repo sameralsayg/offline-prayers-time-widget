@@ -74,10 +74,22 @@ public class MainActivity extends Activity {
 
         int nowMins = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE);
         int nextIdx = -1;
+        int remMins = 0;
         for (int i = 0; i < 6; i++) {
             int m = parseMinutes(times[i]);
-            if (m > nowMins) { nextIdx = i; break; }
+            if (m > nowMins) { nextIdx = i; remMins = m - nowMins; break; }
         }
+        String[] displayTimes = times.clone();
+        if (nextIdx == -1) {
+            Calendar tmr = (Calendar) now.clone();
+            tmr.add(Calendar.DAY_OF_YEAR, 1);
+            String[] tmrTimes = PrayerCalc.getTimes(this, tmr);
+            nextIdx = 0;
+            displayTimes[0] = tmrTimes[0];
+            int fMins = parseMinutes(tmrTimes[0]);
+            remMins = (fMins >= 0) ? ((1440 - nowMins) + fMins) : 0;
+        }
+        String remTag = (remMins / 60 > 0) ? ("(" + (remMins / 60) + "h " + (remMins % 60) + "m) ") : ("(" + (remMins % 60) + "m) ");
 
         for (int i = 0; i < 6; i++) {
             boolean isNext = (i == nextIdx);
@@ -93,7 +105,7 @@ public class MainActivity extends Activity {
             row.addView(nameTv, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
             TextView timeTv = new TextView(this);
-            timeTv.setText(times[i]);
+            if (isNext) { android.text.SpannableString ss = new android.text.SpannableString(remTag + displayTimes[i]); ss.setSpan(new android.text.style.ForegroundColorSpan(0xFF00E5FF), 0, remTag.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE); timeTv.setText(ss); } else { timeTv.setText(displayTimes[i]); }
             timeTv.setTextColor(isNext ? Color.parseColor("#FFD54F") : Color.WHITE);
             timeTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
             timeTv.setTypeface(null, Typeface.BOLD);
