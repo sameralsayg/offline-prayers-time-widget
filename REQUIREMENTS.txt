@@ -149,7 +149,7 @@ Prayer Times Android Widget ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ã
 - [x] GitHub Source Repository & .gitignore Configured: https://github.com/sameralsayg/offline-prayers-time-widget (.gitignore excludes *.keystore, *.jks, *.apk, *.aab, *.jar, build_aab/)
 - [x] Adaptive Launcher Icons: mipmap-anydpi-v26 XMLs + 144x144 PNG fallback wired in AndroidManifest.xml
 - [x] Store Listing Graphics Created: store_assets/icon_512x512.png and store_assets/feature_graphic_1024x500.png present (verify final visual quality before Play upload)
-- [x] Target SDK 34 & Build Toolchain Installed (One-Time Setup Complete):
+- [x] Target SDK 35 & Build Toolchain Installed (One-Time Setup Complete):
       * SDK Root: C:\Android
       * Platform JAR: C:\Android\platforms\android-34\android.jar
       * Build Tools 34: C:\Android\build-tools\34.0.0\ (aapt2.exe, d8.bat, apksigner.bat)
